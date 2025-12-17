@@ -5,6 +5,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './Home';
 import Nav from './Nav';
 import Cart from './components/Cart'; 
+import Product from './Product';
+import ProductDetail from './ProductDetail';
+import AddedProducts from './components/AddedProducts';
 
 // Placeholder for the Contact page
 const Contact = () => (
@@ -43,13 +46,12 @@ const App = () => {
 
     return (
         <Router>
-            {/* Nav no longer needs cartItemCount */}
-            <Nav /> 
+            <Nav />
             <Routes>
-                {/* Home needs the handler function to add to cart */}
-                <Route path="/" element={<Home onAddToCart={handleAddToCart} />} /> 
-                
-                {/* Cart page needs the cart data and the remove handler */}
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<Product onAddToCart={handleAddToCart} />} />
+                <Route path="/product/:id" element={<ProductDetail addToCart={handleAddToCart} />} />
+                <Route path="/saved" element={<AddedProducts />} />
                 <Route 
                     path="/cart" 
                     element={
@@ -59,7 +61,6 @@ const App = () => {
                         />
                     } 
                 />
-                
                 <Route path="/contect" element={<Contact />} />
             </Routes>
         </Router>
