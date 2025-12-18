@@ -5,7 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './Home';
 import Nav from './Nav';
 import Cart from './components/Cart'; 
-import Product from './Product';
+import Product from './Product.jsx';
 import ProductDetail from './ProductDetail';
 import Contact from './Contact';
 import AddedProducts from './components/AddedProducts';
